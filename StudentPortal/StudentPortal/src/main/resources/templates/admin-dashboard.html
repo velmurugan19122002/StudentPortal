@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="wide">
+    <div class="card wide-card">
+        <div class="topbar">
+            <h2>Admin Dashboard</h2>
+            <a class="logout-link" th:href="@{/logout}">Logout</a>
+        </div>
+
+        <div class="success-msg" th:if="${success}" th:text="${success}"></div>
+
+        <div class="actions-bar">
+            <a class="btn" th:href="@{/admin/student/add}">+ Add Student</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Registered?</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${#lists.isEmpty(students)}">
+                    <td colspan="7" style="text-align:center; color:#8a94a3;">No students added yet.</td>
+                </tr>
+                <tr th:each="s : ${students}">
+                    <td th:text="${s.id}"></td>
+                    <td th:text="${s.username}"></td>
+                    <td th:text="${s.name} ?: '-'"></td>
+                    <td th:text="${s.email} ?: '-'"></td>
+                    <td th:text="${s.phone} ?: '-'"></td>
+                    <td th:text="${s.registered} ? 'Yes' : 'No'"></td>
+                    <td>
+                        <a class="btn btn-small" th:href="@{/admin/student/edit/{id}(id=${s.id})}">Update</a>
+                        <a class="btn btn-small btn-danger"
+                           th:href="@{/admin/student/delete/{id}(id=${s.id})}"
+                           onclick="return confirm('Delete this student?');">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 style="margin-top:32px; font-size:18px; text-align:left;">Send Credentials by Email</h2>
+        <form th:action="@{/admin/student/send-credentials}" method="post" style="max-width:420px; margin-top:14px;">
+            <div class="form-group">
+                <label for="username">Student Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Student Password</label>
+                <input type="text" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Student Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <button type="submit">Send Credentials</button>
+        </form>
+    </div>
+</body>
+</html>

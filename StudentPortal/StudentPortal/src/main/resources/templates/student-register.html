@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="card">
+        <h1>Student Registration</h1>
+        <p class="subtitle">Please fill in your details</p>
+
+        <form th:action="@{/student/register}" th:object="${student}" method="post" id="regForm" novalidate>
+
+            <div class="form-group">
+			    <label for="name">Name</label>
+			
+			    <input type="text" id="name" th:field="*{name}" required>
+			
+			    <div class="field-error"
+			         th:if="${#fields.hasErrors('name')}"
+			         th:errors="*{name}">
+			    </div>
+			</div>
+
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" th:field="*{dob}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="radio-group">
+                    <label><input type="radio" th:field="*{gender}" value="Male" required> Male</label>
+                    <label><input type="radio" th:field="*{gender}" value="Female"> Female</label>
+                    <label><input type="radio" th:field="*{gender}" value="Other"> Other</label>
+                </div>
+            </div>
+
+           <div class="form-group">
+    <label for="place">Place</label>
+
+    <select id="place" th:field="*{place}" required>
+        <option value="">-- Select Place --</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Kolkata">Kolkata</option>
+        <option value="Pune">Pune</option>
+        <option value="Mysore">Mysore</option>
+    </select>
+
+    <div class="field-error"
+         th:if="${#fields.hasErrors('place')}"
+         th:errors="*{place}">
+    </div>
+</div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                   <input type="email" id="email" th:field="*{email}" required>
+                <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                <div class="field-error" id="emailClientError" style="display:none;">Invalid mail id</div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" th:field="*{phone}" maxlength="10" required>
+                <div class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+                <div class="field-error" id="phoneClientError" style="display:none;">Invalid number</div>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script th:src="@{/js/validate.js}"></script>
+</body>
+</html>

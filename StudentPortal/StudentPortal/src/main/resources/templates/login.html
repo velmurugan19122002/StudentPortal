@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Portal | Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="card">
+        <h1>Student Portal</h1>
+        <p class="subtitle">Choose how you want to sign in</p>
+        <div class="links">
+            <a class="btn" th:href="@{/admin/login}">Admin Login</a>
+            <a class="btn btn-secondary" th:href="@{/student/login}">Student Login</a>
+        </div>
+    </div>
+</body>
+</html>

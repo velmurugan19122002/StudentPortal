@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="wide">
+    <div class="card wide-card">
+        <div class="topbar">
+            <h2>My Profile</h2>
+            <a class="logout-link" th:href="@{/logout}">Logout</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Date of Birth</th>
+                    <th>Gender</th>
+                    <th>Place</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td th:text="${student.name}"></td>
+                    <td th:text="${student.dob}"></td>
+                    <td th:text="${student.gender}"></td>
+                    <td th:text="${student.place}"></td>
+                    <td th:text="${student.email}"></td>
+                    <td th:text="${student.phone}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
